@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070b" />
+  <meta name="description" content="Carstair — private second brain for work, decisions, AI chats and code. Local first." />
+  <title>Carstair — Your second brain</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="auth" class="auth-screen">
+      <div class="auth-glow"></div>
+      <div class="auth-card">
+        <div class="auth-brand">
+          <svg viewBox="0 0 40 40" width="36" height="36" aria-label="Carstair">
+            <defs>
+              <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1d4485"/>
+                <stop offset="0.55" stop-color="#0f2448"/>
+                <stop offset="1" stop-color="#06101f"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="11" fill="url(#tile)"/>
+            <rect x="0.5" y="0.5" width="39" height="39" rx="10.5" fill="none" stroke="#4b82e0" stroke-opacity="0.38"/>
+          </svg>
+          <span>carstair</span>
+        </div>
+        <p class="tagline">Private memory bank · Free to run</p>
+        <form id="login-form">
+          <label>Email</label>
+          <input type="email" id="email" required autocomplete="username" />
+          <label>Password</label>
+          <input type="password" id="password" required autocomplete="current-password" />
+          <button type="submit">Sign in</button>
+        </form>
+        <p class="hint">One owner account. Same email and password on every device.</p>
+      </div>
+    </div>
+
+    <div id="main" class="main hidden">
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 40 40" width="28" height="28"><rect width="40" height="40" rx="11" fill="#0f2448"/><rect x="0.5" y="0.5" width="39" height="39" rx="10.5" fill="none" stroke="#4b82e0" stroke-opacity="0.38"/></svg>
+          <span>carstair</span>
+        </div>
+        <nav>
+          <button data-view="notes" class="active">Notes</button>
+          <button data-view="decisions">Decisions</button>
+          <button data-view="code">Code</button>
+          <button data-view="chats">AI Chats</button>
+        </nav>
+        <div class="actions">
+          <input type="search" id="search" placeholder="Search..." />
+          <button id="export-btn">Export</button>
+          <button id="logout">Sign out</button>
+        </div>
+      </header>
+      <main>
+        <aside>
+          <button id="new-item">+ New</button>
+          <ul id="item-list"></ul>
+        </aside>
+        <section id="editor">
+          <input id="item-title" placeholder="Title" />
+          <textarea id="item-body" placeholder="Write here..."></textarea>
+          <div class="meta">
+            <input id="item-tags" placeholder="tags, comma, separated" />
+            <button id="save-item">Save</button>
+            <button id="delete-item" class="danger">Delete</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
